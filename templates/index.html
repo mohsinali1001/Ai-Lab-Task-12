@@ -5,561 +5,143 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fruit Classifier | AI Prediction</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: #f5f7f4;
-            color: #243126;
-            min-height: 100vh;
-            padding: 40px 20px;
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 35px;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .brand-icon {
-            width: 48px;
-            height: 48px;
-            background: #e5f2df;
-            border-radius: 14px;
-            display: grid;
-            place-items: center;
-            font-size: 25px;
-        }
-
-        .brand h1 {
-            font-size: 21px;
-            font-weight: 700;
-        }
-
-        .brand p {
-            color: #849087;
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        .status {
-            background: #e8f5e9;
-            color: #287344;
-            padding: 9px 15px;
-            border-radius: 30px;
-            font-size: 12px;
-            font-weight: 600;
-        }
-
-        .hero {
-            margin-bottom: 28px;
-        }
-
-        .hero h2 {
-            font-size: clamp(27px, 4vw, 38px);
-            letter-spacing: -1.2px;
-            margin-bottom: 10px;
-        }
-
-        .hero p {
-            color: #77847a;
-            line-height: 1.7;
-            font-size: 14px;
-        }
-
-        .main-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 22px;
-            align-items: start;
-        }
-
-        .card {
-            background: #ffffff;
-            border: 1px solid #e9eee8;
-            border-radius: 18px;
-            padding: 28px;
-            box-shadow: 0 8px 30px rgba(30, 55, 35, 0.035);
-        }
-
-        .card-title {
-            font-size: 18px;
-            margin-bottom: 7px;
-        }
-
-        .card-description {
-            color: #89938b;
-            font-size: 13px;
-            line-height: 1.6;
-            margin-bottom: 27px;
-        }
-
-        .field {
-            margin-bottom: 21px;
-        }
-
-        .field-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 9px;
-        }
-
-        label {
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .range {
-            font-size: 11px;
-            color: #89938b;
-            background: #f3f6f2;
-            padding: 5px 9px;
-            border-radius: 6px;
-        }
-
-        input {
-            width: 100%;
-            height: 48px;
-            padding: 0 14px;
-            border: 1px solid #e2e9e1;
-            border-radius: 10px;
-            background: #fbfcfa;
-            color: #26372a;
-            font-size: 15px;
-            outline: none;
-            transition: 0.2s;
-        }
-
-        input:focus {
-            border-color: #70a77a;
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(89, 151, 102, 0.1);
-        }
-
-        .input-help {
-            font-size: 11px;
-            color: #9aa39b;
-            margin-top: 7px;
-        }
-
-        .predict-btn {
-            width: 100%;
-            height: 50px;
-            border: none;
-            border-radius: 10px;
-            background: #315f3c;
-            color: white;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-            margin-top: 5px;
-        }
-
-        .predict-btn:hover {
-            background: #254d30;
-        }
-
-        .result-card {
-            min-height: 280px;
-        }
-
-        .result-placeholder {
-            min-height: 190px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: #8d998f;
-        }
-
-        .placeholder-icon {
-            width: 75px;
-            height: 75px;
-            background: #f1f5ef;
-            border-radius: 22px;
-            display: grid;
-            place-items: center;
-            font-size: 35px;
-            margin-bottom: 17px;
-        }
-
-        .result-placeholder h3 {
-            color: #536257;
-            font-size: 15px;
-            margin-bottom: 7px;
-        }
-
-        .result-placeholder p {
-            font-size: 12px;
-            line-height: 1.6;
-        }
-
-        .result-label {
-            color: #819087;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 12px;
-        }
-
-        .fruit-name {
-            font-size: 34px;
-            font-weight: 700;
-            letter-spacing: -1px;
-            color: #315f3c;
-            margin-bottom: 8px;
-        }
-
-        .result-description {
-            font-size: 13px;
-            color: #89938b;
-            margin-bottom: 25px;
-        }
-
-        .details {
-            border-top: 1px solid #edf0ec;
-            padding-top: 18px;
-        }
-
-        .details h4 {
-            font-size: 13px;
-            margin-bottom: 15px;
-        }
-
-        .detail-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 12px;
-        }
-
-        .detail-row span:first-child {
-            color: #8a968d;
-        }
-
-        .detail-row span:last-child {
-            font-weight: 600;
-        }
-
-        .accuracy-card {
-            margin-top: 22px;
-            background: #edf4e9;
-            border: 1px solid #e1ebdc;
-            border-radius: 15px;
-            padding: 20px;
-        }
-
-        .accuracy-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .accuracy-title {
-            font-size: 12px;
-            color: #617363;
-            font-weight: 600;
-        }
-
-        .accuracy-value {
-            font-size: 25px;
-            font-weight: 700;
-            color: #315f3c;
-        }
-
-        .accuracy-note {
-            color: #849184;
-            font-size: 11px;
-            margin-top: 8px;
-            line-height: 1.5;
-        }
-
-        .error-box {
-            margin-top: 20px;
-            padding: 14px;
-            border-radius: 10px;
-            background: #fff0ee;
-            border: 1px solid #f5d5d0;
-            color: #b33b30;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 35px;
-            color: #9ba49d;
-            font-size: 11px;
-        }
-
-        @media (max-width: 750px) {
-            body {
-                padding: 25px 15px;
-            }
-
-            .main-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .card {
-                padding: 22px;
-            }
-
-            .hero h2 {
-                font-size: 29px;
-            }
-
-            .header {
-                align-items: flex-start;
-            }
-        }
-    </style>
+    <title>Fruit Classification System</title>
 </head>
 
 <body>
 
-    <div class="container">
+    <h1>Fruit Classification System</h1>
 
-        <header class="header">
-            <div class="brand">
-                <div class="brand-icon">🍃</div>
-                <div>
-                    <h1>Fruit Classifier</h1>
-                    <p>Machine Learning Prediction System</p>
-                </div>
-            </div>
+    <p>
+        Enter the characteristics of a fruit to predict
+        whether it is a Lemon, Orange or Apple.
+    </p>
 
-            <div class="status">● AI Model Active</div>
-        </header>
+    <!-- Fruit Input Form -->
+    <form method="POST" action="/">
 
-        <section class="hero">
-            <h2>Identify your fruit.</h2>
-            <p>
-                Enter the physical characteristics of a fruit.
-                Our Decision Tree model will classify it as a
-                Lemon, Orange or Apple.
-            </p>
-        </section>
+        <!-- Sweetness Input -->
+        <label for="sweetness">
+            Sweetness (0-10):
+        </label>
 
-        <main class="main-grid">
+        <input
+            type="number"
+            id="sweetness"
+            name="sweetness"
+            min="0"
+            max="10"
+            step="any"
+            value="{{ sweetness }}"
+            required
+        >
 
-            <section class="card">
+        <br><br>
 
-                <h3 class="card-title">Fruit Characteristics</h3>
+        <!-- Sourness Input -->
+        <label for="sourness">
+            Sourness (0-10):
+        </label>
 
-                <p class="card-description">
-                    Provide the following measurements to generate
-                    a classification prediction.
-                </p>
+        <input
+            type="number"
+            id="sourness"
+            name="sourness"
+            min="0"
+            max="10"
+            step="any"
+            value="{{ sourness }}"
+            required
+        >
 
-                <form method="POST" action="/">
+        <br><br>
 
-                    <div class="field">
-                        <div class="field-header">
-                            <label for="sweetness">Sweetness Level</label>
-                            <span class="range">0 – 10</span>
-                        </div>
+        <!-- Weight Input -->
+        <label for="weight_g">
+            Weight (50-300 grams):
+        </label>
 
-                        <input
-                            type="number"
-                            id="sweetness"
-                            name="sweetness"
-                            min="0"
-                            max="10"
-                            step="any"
-                            value="{{ sweetness }}"
-                            placeholder="e.g. 7"
-                            required
-                        >
+        <input
+            type="number"
+            id="weight_g"
+            name="weight_g"
+            min="50"
+            max="300"
+            step="any"
+            value="{{ weight_g }}"
+            required
+        >
 
-                        <p class="input-help">
-                            Enter the sweetness rating of the fruit.
-                        </p>
-                    </div>
+        <br><br>
 
-                    <div class="field">
-                        <div class="field-header">
-                            <label for="sourness">Sourness Level</label>
-                            <span class="range">0 – 10</span>
-                        </div>
+        <!-- Submit Button -->
+        <button type="submit">
+            Predict Fruit
+        </button>
 
-                        <input
-                            type="number"
-                            id="sourness"
-                            name="sourness"
-                            min="0"
-                            max="10"
-                            step="any"
-                            value="{{ sourness }}"
-                            placeholder="e.g. 3"
-                            required
-                        >
+    </form>
 
-                        <p class="input-help">
-                            Enter the sourness rating of the fruit.
-                        </p>
-                    </div>
 
-                    <div class="field">
-                        <div class="field-header">
-                            <label for="weight_g">Fruit Weight</label>
-                            <span class="range">50 – 300 g</span>
-                        </div>
+    <!-- Display Validation Error -->
+    {% if error %}
 
-                        <input
-                            type="number"
-                            id="weight_g"
-                            name="weight_g"
-                            min="50"
-                            max="300"
-                            step="any"
-                            value="{{ weight_g }}"
-                            placeholder="e.g. 155"
-                            required
-                        >
+        <h3>Error</h3>
 
-                        <p class="input-help">
-                            Enter the weight of the fruit in grams.
-                        </p>
-                    </div>
+        <p>{{ error }}</p>
 
-                    <button type="submit" class="predict-btn">
-                        Predict Fruit →
-                    </button>
+    {% endif %}
 
-                </form>
 
-                {% if error %}
-                    <div class="error-box">
-                        <strong>Invalid Input</strong>
-                        <p>{{ error }}</p>
-                    </div>
-                {% endif %}
+    <!-- Display Prediction Result -->
+    {% if result %}
 
-            </section>
+        <hr>
 
-            <section>
+        <h2>Prediction Result</h2>
 
-                <div class="card result-card">
+        <p>
+            <strong>Predicted Fruit:</strong>
+            {{ result.fruit }}
+        </p>
 
-                    <h3 class="card-title">Classification Result</h3>
+        <h3>Entered Characteristics</h3>
 
-                    <p class="card-description">
-                        Your prediction will appear below.
-                    </p>
+        <p>
+            Sweetness: {{ result.sweetness }}
+        </p>
 
-                    {% if result %}
+        <p>
+            Sourness: {{ result.sourness }}
+        </p>
 
-                        <div class="result-label">
-                            Predicted Fruit
-                        </div>
+        <p>
+            Weight: {{ result.weight_g }} grams
+        </p>
 
-                        <div class="fruit-name">
-                            {% if result.fruit == "Lemon" %}
-                                🍋
-                            {% elif result.fruit == "Orange" %}
-                                🍊
-                            {% elif result.fruit == "Apple" %}
-                                🍎
-                            {% endif %}
-                            {{ result.fruit }}
-                        </div>
+        <hr>
 
-                        <p class="result-description">
-                            Fruit successfully classified by the
-                            Decision Tree model.
-                        </p>
+        <h3>Model Performance</h3>
 
-                        <div class="details">
+        <p>
+            Test Accuracy: {{ "%.2f"|format(result.accuracy) }}%
+        </p>
 
-                            <h4>Submitted Characteristics</h4>
+    {% endif %}
 
-                            <div class="detail-row">
-                                <span>Sweetness</span>
-                                <span>{{ result.sweetness }} / 10</span>
-                            </div>
 
-                            <div class="detail-row">
-                                <span>Sourness</span>
-                                <span>{{ result.sourness }} / 10</span>
-                            </div>
+    <!-- Display General Model Accuracy -->
+    {% if not result %}
 
-                            <div class="detail-row">
-                                <span>Weight</span>
-                                <span>{{ result.weight_g }} g</span>
-                            </div>
+        <hr>
 
-                        </div>
+        <p>
+            Model Test Accuracy:
+            {{ "%.2f"|format(accuracy) }}%
+        </p>
 
-                    {% else %}
-
-                        <div class="result-placeholder">
-                            <div class="placeholder-icon">🍎</div>
-                            <h3>Awaiting Prediction</h3>
-                            <p>
-                                Enter fruit characteristics and click
-                                the prediction button to see the result.
-                            </p>
-                        </div>
-
-                    {% endif %}
-
-                </div>
-
-                <div class="accuracy-card">
-
-                    <div class="accuracy-top">
-                        <span class="accuracy-title">
-                            MODEL TEST ACCURACY
-                        </span>
-
-                        <span class="accuracy-value">
-                            {{ "%.2f"|format(accuracy) }}%
-                        </span>
-                    </div>
-
-                    <p class="accuracy-note">
-                        Accuracy measured on the held-out testing
-                        dataset during model evaluation.
-                    </p>
-
-                </div>
-
-            </section>
-
-        </main>
-
-        <footer class="footer">
-            AI Lab 12 · Decision Tree Classification · Flask
-        </footer>
-
-    </div>
+    {% endif %}
 
 </body>
+
 </html>
